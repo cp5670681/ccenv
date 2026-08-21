@@ -21,9 +21,25 @@ CC Switch 通常会重写全局的 `settings.json`，因此切换配置会影响
 需要 [uv](https://docs.astral.sh/uv/) 和 Python 3.12+。
 
 ```bash
-git clone <repo-url> && cd ccenv
+git clone https://github.com/cp5670681/ccenv.git && cd ccenv
 uv sync
 ```
+
+### 从远程仓库直接安装（无需克隆）
+
+不想克隆源码时，用 `uv tool install` 直接从远程仓库安装：
+
+```bash
+uv tool install git+https://github.com/cp5670681/ccenv.git
+```
+
+更新到最新代码。远程安装没有 PyPI 版本可供 `uv tool upgrade` 升级，且版本号不变时 `uv tool install` 会拒绝重装，需要加 `--force` 覆盖：
+
+```bash
+uv tool install --force git+https://github.com/cp5670681/ccenv.git
+```
+
+> 注意：`--editable` 需要本地源码路径，仅适用于克隆后本地安装。
 
 ### 安装为全局命令
 
